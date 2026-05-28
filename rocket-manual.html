@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocket Manual for Amateurs — Capt. Bertrand R. Brinley, 1960</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111218;
+    --panel: #181a22;
+    --border: #2a2d3a;
+    --orange: #ff5f1f;
+    --amber: #ffb347;
+    --glow: #ff7a3a;
+    --smoke: #9aa0b8;
+    --white: #e8eaf2;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 5vw 8vw;
+    overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, #1a0d00 0%, #0a0a0a 70%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55vw;
+    height: 55vw;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 30%, #ff5f1f08 31%, transparent 60%),
+      radial-gradient(circle at 50% 50%, transparent 55%, #ff5f1f05 56%, transparent 80%),
+      conic-gradient(from 0deg, transparent 0deg, #ff5f1f08 5deg, transparent 10deg,
+        transparent 40deg, #ff5f1f06 45deg, transparent 50deg,
+        transparent 90deg, #ff5f1f08 95deg, transparent 100deg,
+        transparent 130deg, #ff5f1f06 135deg, transparent 140deg,
+        transparent 170deg, #ff5f1f08 175deg, transparent 180deg,
+        transparent 220deg, #ff5f1f06 225deg, transparent 230deg,
+        transparent 270deg, #ff5f1f08 275deg, transparent 280deg,
+        transparent 310deg, #ff5f1f06 315deg, transparent 320deg,
+        transparent 350deg, #ff5f1f08 355deg, transparent 360deg);
+    border-radius: 50%;
+    animation: spin 80s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--orange);
+    font-size: clamp(11px, 1.2vw, 14px);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s ease forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 11vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    text-shadow: 0 0 80px rgba(255,95,31,0.2);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s ease forwards;
+  }
+
+  .hero-title span {
+    color: var(--orange);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(14px, 1.6vw, 18px);
+    font-weight: 400;
+    color: var(--smoke);
+    margin-top: 1.5rem;
+    max-width: 500px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s ease forwards;
+  }
+
+  .hero-meta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s ease forwards;
+  }
+
+  .meta-item {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--smoke);
+    letter-spacing: 0.15em;
+    border-left: 2px solid var(--orange);
+    padding-left: 1rem;
+  }
+
+  .meta-item strong {
+    display: block;
+    color: var(--amber);
+    font-size: 14px;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s ease forwards;
+  }
+
+  .btn {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--black);
+  }
+
+  .btn-primary:hover {
+    background: var(--amber);
+    box-shadow: 0 0 30px rgba(255,95,31,0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+    transform: translateY(-2px);
+  }
+
+  /* rocket illustration */
+  .hero-rocket {
+    position: absolute;
+    right: 8vw;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    animation: rocketIn 1.2s 1s cubic-bezier(0.16,1,0.3,1) forwards;
+    pointer-events: none;
+  }
+
+  @keyframes rocketIn {
+    from { opacity:0; transform: translateY(10%) scale(0.85); }
+    to   { opacity:1; transform: translateY(-50%) scale(1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5vw;
+    background: rgba(10,10,10,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    letter-spacing: 0.1em;
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--smoke);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 7rem 8vw;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-intro {
+    color: var(--smoke);
+    font-size: clamp(14px, 1.5vw, 17px);
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── CHAPTERS GRID ─── */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .chapter-card {
+    background: var(--dark);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .chapter-card:hover {
+    background: var(--panel);
+  }
+
+  .chapter-card:hover .chapter-num {
+    color: var(--orange);
+  }
+
+  .chapter-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--orange);
+    transition: width 0.4s ease;
+  }
+
+  .chapter-card:hover::after { width: 100%; }
+
+  .chapter-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--border);
+    line-height: 1;
+    transition: color 0.3s;
+  }
+
+  .chapter-title {
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0.5rem 0 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .chapter-desc {
+    font-size: 13px;
+    color: var(--smoke);
+    line-height: 1.7;
+  }
+
+  .chapter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    color: var(--smoke);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ─── PRINCIPLES ─── */
+  .principles-bg {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .principle-item {
+    border-left: 3px solid var(--orange);
+    padding-left: 1.5rem;
+  }
+
+  .principle-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .principle-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .principle-text {
+    font-size: 13px;
+    color: var(--smoke);
+    line-height: 1.7;
+  }
+
+  /* ─── SAFETY RULES ─── */
+  .safety-section {
+    background: var(--black);
+  }
+
+  .safety-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .safety-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-rocket { display: none; }
+  }
+
+  .rule-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .rule-item {
+    background: var(--dark);
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+
+  .rule-item:hover { background: var(--panel); }
+
+  .rule-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--orange);
+    min-width: 2rem;
+    line-height: 1;
+  }
+
+  .rule-text {
+    font-size: 13.5px;
+    color: var(--smoke);
+    line-height: 1.7;
+    padding-top: 0.15rem;
+  }
+
+  .warning-box {
+    background: rgba(255,95,31,0.06);
+    border: 1px solid rgba(255,95,31,0.3);
+    border-left: 4px solid var(--orange);
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .warning-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+    margin-bottom: 0.8rem;
+  }
+
+  .warning-text {
+    font-size: 13px;
+    color: var(--smoke);
+    line-height: 1.8;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* ─── PROPELLANTS ─── */
+  .propellants-section { background: var(--dark); }
+
+  .prop-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    font-size: 13.5px;
+  }
+
+  .prop-table th {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    text-align: left;
+    padding: 0.8rem 1rem;
+    border-bottom: 2px solid var(--orange);
+    background: var(--black);
+  }
+
+  .prop-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--smoke);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .prop-table tr:hover td {
+    background: var(--panel);
+    color: var(--white);
+  }
+
+  .prop-table td:first-child {
+    color: var(--amber);
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  /* ─── QUOTE ─── */
+  .quote-section {
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-section::before {
+    content: '"';
+    position: absolute;
+    top: -3rem;
+    left: 5vw;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 25rem;
+    color: rgba(255,95,31,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .blockquote {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .blockquote p {
+    font-size: clamp(17px, 2.5vw, 24px);
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--white);
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+
+  .blockquote cite {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--orange);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 8vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--smoke);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-logo span { color: var(--orange); }
+
+  .footer-info {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--border);
+    letter-spacing: 0.1em;
+    text-align: right;
+  }
+
+  /* ─── ROCKET SVG ─── */
+  .rocket-svg {
+    width: min(30vw, 340px);
+    height: auto;
+    filter: drop-shadow(0 0 40px rgba(255,95,31,0.25));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  /* ─── SCROLL LINE ─── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 3rem;
+    left: 8vw;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.5s ease forwards;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--orange);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    animation: scanline 2s ease-in-out infinite;
+  }
+
+  @keyframes scanline {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+  }
+
+  .scroll-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--smoke);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider-icon {
+    color: var(--orange);
+    font-size: 1.2rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ROCKET<span>.</span>MANUAL</div>
+  <ul class="nav-links">
+    <li><a href="#chapters">Chapters</a></li>
+    <li><a href="#principles">Principles</a></li>
+    <li><a href="#safety">Safety</a></li>
+    <li><a href="#propellants">Propellants</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">▶ Capt. Bertrand R. Brinley · Ballantine Books · 1960</div>
+  <h1 class="hero-title">
+    ROCKET<br>
+    <span>MANUAL</span>
+    FOR<br>AMATEURS
+  </h1>
+  <p class="hero-subtitle">
+    A comprehensive guide to amateur rocketry — from organizing your first society to launching your first rocket safely into the sky.
+  </p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <strong>385</strong>
+      Pages
+    </div>
+    <div class="meta-item">
+      <strong>10</strong>
+      Chapters
+    </div>
+    <div class="meta-item">
+      <strong>1960</strong>
+      First Edition
+    </div>
+    <div class="meta-item">
+      <strong>Willy Ley</strong>
+      Foreword By
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a href="#chapters" class="btn btn-primary">▸ Explore Contents</a>
+    <a href="#safety" class="btn btn-ghost">⚠ Safety Rules</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll to explore</span>
+  </div>
+  <div class="hero-rocket">
+    <svg class="rocket-svg" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+      <!-- body -->
+      <rect x="75" y="100" width="50" height="200" rx="4" fill="#1c1f2e" stroke="#2a2d3a" stroke-width="1.5"/>
+      <!-- nose cone -->
+      <path d="M75,100 Q100,20 125,100 Z" fill="#ff5f1f" opacity="0.9"/>
+      <!-- window -->
+      <circle cx="100" cy="155" r="12" fill="#0a0a0a" stroke="#ff5f1f" stroke-width="2"/>
+      <circle cx="100" cy="155" r="7" fill="#1a2a3a" opacity="0.7"/>
+      <!-- stripes -->
+      <rect x="75" y="195" width="50" height="6" fill="#ff5f1f" opacity="0.4"/>
+      <rect x="75" y="225" width="50" height="4" fill="#ff5f1f" opacity="0.25"/>
+      <!-- fins left -->
+      <path d="M75,260 L40,320 L75,300 Z" fill="#1c1f2e" stroke="#2a2d3a" stroke-width="1.5"/>
+      <!-- fins right -->
+      <path d="M125,260 L160,320 L125,300 Z" fill="#1c1f2e" stroke="#2a2d3a" stroke-width="1.5"/>
+      <!-- nozzle -->
+      <path d="M85,300 L80,330 L120,330 L115,300 Z" fill="#2a2d3a"/>
+      <!-- exhaust flame -->
+      <ellipse cx="100" cy="342" rx="14" ry="22" fill="#ff5f1f" opacity="0.8">
+        <animate attributeName="ry" values="22;28;20;26;22" dur="0.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.6;0.9;0.7;0.8" dur="0.4s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="100" cy="350" rx="8" ry="14" fill="#ffb347" opacity="0.7">
+        <animate attributeName="ry" values="14;18;12;16;14" dur="0.35s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="100" cy="358" rx="4" ry="8" fill="#fff" opacity="0.4">
+        <animate attributeName="ry" values="8;11;7;9;8" dur="0.3s" repeatCount="indefinite"/>
+      </ellipse>
+    </svg>
+  </div>
+</section>
+
+<!-- FOREWORD -->
+<section style="background: var(--dark); border-top: 1px solid var(--border);">
+  <div class="section-label">// Foreword by Willy Ley</div>
+  <div class="section-title">From Amateurs<br>To Astronauts</div>
+  <div class="blockquote" style="text-align:left; max-width:100%; margin:0;">
+    <p style="font-size: clamp(14px, 1.6vw, 18px);">
+      The first generation of rocket experts had to begin as amateurs. Those who want to learn should be permitted to learn — in safety. Blagonravov was not a professional when he built his first rocket in 1932. Von Braun was a high-school student studying engineering. Rocketry's greatest pioneers started exactly where you are starting today.
+    </p>
+  </div>
+  <div class="divider"><span class="divider-icon">✦</span></div>
+  <div class="principles-grid" style="margin-top:0;">
+    <div class="principle-item">
+      <div class="principle-name">Organization</div>
+      <div class="principle-text">Successful groups of 5–10 individuals with a shared scientific purpose, an adult adviser, and a technical consultant form the backbone of productive rocketry.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-name">Safety First</div>
+      <div class="principle-text">Accidents come from carelessness or lack of knowledge. Both can be remedied with discipline, routine, and proper protective equipment.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-name">Scientific Method</div>
+      <div class="principle-text">Records, observations, and evaluation of data are what separate a productive experimenter from someone who merely sets off explosions.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-name">Community Support</div>
+      <div class="principle-text">Universities, industries, armed forces, and local professionals are potential allies. Demonstrated achievement attracts the support you need.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section id="chapters">
+  <div class="section-label">// Table of Contents</div>
+  <div class="section-title">Ten Chapters to<br>Your First Launch</div>
+  <p class="section-intro">From organizing your group to tracking flight data, this manual walks through every aspect of amateur rocketry step by step.</p>
+  <div class="chapters-grid">
+    <div class="chapter-card">
+      <div class="chapter-num">01</div>
+      <div class="chapter-title">Organization, Safety & Scientific Method</div>
+      <div class="chapter-desc">How to form a rocket society, write a constitution and safety code, seek sponsorship, find technical advisers, and apply the scientific method to every experiment.</div>
+      <div class="chapter-tags">
+        <span class="tag">Organization</span>
+        <span class="tag">Safety Code</span>
+        <span class="tag">Law</span>
+      </div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">02</div>
+      <div class="chapter-title">Basic Rocket Design</div>
+      <div class="chapter-desc">Design and build a simple rocket from scratch. Covers propulsion principles, aerodynamic balance, nozzle and fin basics, and a simple adjustable launcher.</div>
+      <div class="chapter-tags">
+        <span class="tag">Design</span>
+        <span class="tag">Nozzle</span>
+        <span class="tag">Fins</span>
+      </div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">03</div>
+      <div class="chapter-title">Rocket Propellants</div>
+      <div class="chapter-desc">Solid vs. liquid propellants, grain configuration, hazard handling, safety precautions, and how to mix the zinc-sulfur propellant for amateur rockets.</div>
+      <div class="chapter-tags">
+        <span class="tag">Propellants</span>
+        <span class="tag">Chemistry</span>
+        <span class="tag">Safety</span>
+      </div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">04</div>
+      <div class="chapter-title">Rocket Motor Systems</div>
+      <div class="chapter-desc">Principles of propulsion and nozzle design. Solid propellant motors, simplified nozzle calculations, liquid motor systems, and future motor concepts.</div>
+      <div class="chapter-tags">
+        <span class="tag">Motor</span>
+        <span class="tag">Thrust</span>
+        <span class="tag">Nozzle Design</span>
+      </div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">05</div>
+      <div class="chapter-title">More Advanced Rocket Design</div>
+      <div class="chapter-desc">Mass ratio, overall performance calculation, steel and ceramic nozzle types, fin and nose cone design, and complete plans for 800 lb and 1000 lb thrust rockets.</div>
+      <div class="chapter-tags">
+        <span class="tag">Advanced</span>
+        <span class="tag">Mass Ratio</span>
+        <span class="tag">Performance</span>
+      </div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">06</div>
+      <div class="chapter-title">Rocket Instrumentation</div>
+      <div class="chapter-desc">Designing the payload, shock protection, telemetry and radio, second-stage ignition, accelerometers, coding discs, and flashing light assemblies.</div>
+      <div class="chapter-tags">
+        <span class="tag">Telemetry</span>
+        <span class="tag">Electronics</span>
+        <span class="tag">Payload</span>
+      </div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">07</div>
+      <div class="chapter-title">Preflight Testing</div>
+      <div class="chapter-desc">Static test stands, thrust measuring devices, pressure testing, centrifuge tests, thermocouples, strain gauges, a homemade wind tunnel, and trajectory analysis.</div>
+      <div class="chapter-tags">
+        <span class="tag">Testing</span>
+        <span class="tag">Static Fire</span>
+        <span class="tag">Measurements</span>
+      </div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">08</div>
+      <div class="chapter-title">Layout of the Launching Site</div>
+      <div class="chapter-desc">Site design and topography, safety distances, maximum range calculations, control bunkers, fueling pits, sandbag construction, and remote firing systems.</div>
+      <div class="chapter-tags">
+        <span class="tag">Site Layout</span>
+        <span class="tag">Remote Fire</span>
+        <span class="tag">Construction</span>
+      </div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">09</div>
+      <div class="chapter-title">Safe Range Procedures</div>
+      <div class="chapter-desc">Pre-firing, firing, in-flight, and post-firing procedures. Handling misfires, assigning roles, critique and evaluation, and official data reporting.</div>
+      <div class="chapter-tags">
+        <span class="tag">Procedures</span>
+        <span class="tag">Misfire</span>
+        <span class="tag">Roles</span>
+      </div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">10</div>
+      <div class="chapter-title">Tracking & Evaluation of Data</div>
+      <div class="chapter-desc">Visual tracking, plotting boards, triangulation, azimuth plotting, altitude determination, theodolite construction, cameras, hull markings, and ballistic trajectory analysis.</div>
+      <div class="chapter-tags">
+        <span class="tag">Tracking</span>
+        <span class="tag">Data</span>
+        <span class="tag">Trajectory</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section id="principles" class="principles-bg">
+  <div class="section-label">// Physics & Engineering</div>
+  <div class="section-title">Core Rocket Principles</div>
+  <p class="section-intro">Every amateur rocketeer must understand these fundamental concepts before building their first motor.</p>
+  <div class="principles-grid">
+    <div class="principle-item">
+      <div class="principle-icon">⚡</div>
+      <div class="principle-name">Newton's Third Law</div>
+      <div class="principle-text">For every action there is an equal and opposite reaction. Hot gases expelled rearward propel the rocket forward — the reaction principle.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-icon">🔥</div>
+      <div class="principle-name">Combustion Chamber</div>
+      <div class="principle-text">Burning propellant creates hot gases under pressure. The chamber must withstand 600–700 psi without cracking before gases escape through the nozzle.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-icon">⬡</div>
+      <div class="principle-name">Nozzle Design</div>
+      <div class="principle-text">Chamber-to-throat ratio must not exceed 3:1. Smooth nozzle surfaces and precise centering are critical — even slight deviation causes erratic flight.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-icon">⚖</div>
+      <div class="principle-name">Aerodynamic Balance</div>
+      <div class="principle-text">Center of gravity must be forward of center of fin surface. Balance the loaded rocket at its midpoint — nose-heavy corrected by hollowing, tail-heavy by adding nose weight.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-icon">📐</div>
+      <div class="principle-name">Mass Ratio</div>
+      <div class="principle-text">The ratio of total weight to burnout weight determines maximum velocity. Higher mass ratio = more delta-v. This single factor drives all advanced rocket design.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-icon">💨</div>
+      <div class="principle-name">Specific Impulse</div>
+      <div class="principle-text">The measure of propellant efficiency — thrust produced per unit of propellant consumed per second. The key metric for comparing propellant combinations.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety" class="safety-section">
+  <div class="section-label">// Critical Safety Information</div>
+  <div class="section-title">Safety Rules<br>From the Manual</div>
+  <div class="safety-grid">
+    <div>
+      <div class="warning-box">
+        <div class="warning-title">⚠ Three Facts Every Amateur Must Know</div>
+        <div class="warning-text">
+          I. A ROCKET PROPELLANT IS ONLY A HAIR'S BREADTH AWAY FROM BEING AN EXPLOSIVE COMPOUND.<br><br>
+          II. THERE IS NO ESSENTIAL DIFFERENCE BETWEEN A ROCKET AND A BOMB, EXCEPT THAT THE ROCKET HAS A HOLE IN ONE END.<br><br>
+          III. A ROCKET IS A FREE-FLIGHT PROJECTILE. IT FLIES FAST ENOUGH TO KILL.
+        </div>
+      </div>
+      <p style="font-size:14px; color:var(--smoke); line-height:1.8; margin-bottom:1.5rem;">
+        Most accidents happen during routine operations — when familiarity breeds contempt. The Army establishes strict, by-the-number routines for every hazardous operation. Violating routine is grounds for disciplinary action, whether an accident results or not.
+      </p>
+      <div class="warning-box" style="border-left-color: var(--amber); background: rgba(255,179,71,0.04);">
+        <div class="warning-title" style="color:var(--amber);">Expect Any of These at Every Launch</div>
+        <div class="warning-text" style="line-height:2;">
+          → Explosion while loading propellant<br>
+          → Explosion on the launching stand<br>
+          → Rise 10 feet and explode<br>
+          → Fall back still spitting burning propellant<br>
+          → Complete loop and plunge back under thrust<br>
+          → Keel over and fly horizontal in any direction
+        </div>
+      </div>
+    </div>
+    <div>
+      <ul class="rule-list">
+        <li class="rule-item">
+          <div class="rule-num">I</div>
+          <div class="rule-text">All members agree to conduct themselves in a manner that ensures the safety of themselves and others, observing all precautions recommended by the Safety Officer.</div>
+        </li>
+        <li class="rule-item">
+          <div class="rule-num">II</div>
+          <div class="rule-text">All devices must be fired or tested only in the presence of a qualified expert and must be approved by the Safety Officer before adoption.</div>
+        </li>
+        <li class="rule-item">
+          <div class="rule-num">III</div>
+          <div class="rule-text">Permission of parents must be obtained by all persons attending a launching or static firing.</div>
+        </li>
+        <li class="rule-item">
+          <div class="rule-num">IV</div>
+          <div class="rule-text">Testing or firing is only done with knowledge and consent of local authorities, satisfying all state and federal explosive and airspace regulations.</div>
+        </li>
+        <li class="rule-item">
+          <div class="rule-num">V</div>
+          <div class="rule-text">No device will be fired except by means of a foolproof electrical device operable from a safe distance. No manual ignition permitted.</div>
+        </li>
+        <li class="rule-item">
+          <div class="rule-num">VI</div>
+          <div class="rule-text">All persons must wear protective apparel, stay within designated bunkers, and have fire-fighting and first-aid (Red Cross certified) facilities on site.</div>
+        </li>
+        <li class="rule-item">
+          <div class="rule-num">VII</div>
+          <div class="rule-text">No member may experiment with propellants independently. Fuel and oxidants may NOT be kept at home. Violation results in immediate dismissal.</div>
+        </li>
+        <li class="rule-item">
+          <div class="rule-num">VIII</div>
+          <div class="rule-text">Flight tests only at the approved launching site, only on dates designated by the Range Officer after proper clearances are obtained.</div>
+        </li>
+        <li class="rule-item">
+          <div class="rule-num">IX</div>
+          <div class="rule-text">No visitors at the launching site except by invitation, and only upon agreement to abide by all safety regulations of the society.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROPELLANTS -->
+<section id="propellants" class="propellants-section">
+  <div class="section-label">// Chapter 3</div>
+  <div class="section-title">Propellants for<br>Amateur Use</div>
+  <p class="section-intro">A propellant = fuel (reducer) + oxidizer. Neither burns satisfactorily alone. The zinc-sulfur combination is the most widely used and consistent amateur propellant.</p>
+
+  <div class="warning-box">
+    <div class="warning-title">☢ Recommended Amateur Propellant</div>
+    <div class="warning-text">
+      ZINC DUST + POWDERED SULFUR · RATIO: 3 PARTS ZINC TO 1 PART SULFUR (BY WEIGHT)<br>
+      Mix only under supervision of your Technical Adviser. Never store at home. Follow Chapter 3 safety directions exactly.
+    </div>
+  </div>
+
+  <table class="prop-table">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Classification</th>
+        <th>Advantages</th>
+        <th>Disadvantages</th>
+        <th>Amateur Use</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Zinc + Sulfur</td>
+        <td>Solid (Powder)</td>
+        <td>Easy to mix, inexpensive, consistent results, widely documented</td>
+        <td>Density hard to control, uneven burning, can explode if packed wrong</td>
+        <td>✓ Recommended</td>
+      </tr>
+      <tr>
+        <td>Cast Grain Solid</td>
+        <td>Solid (Grain)</td>
+        <td>More predictable burn rate, better pressure control, commercial availability</td>
+        <td>Requires casting equipment, harder to fabricate, less flexible</td>
+        <td>◈ Advanced</td>
+      </tr>
+      <tr>
+        <td>Bipropellant Liquid</td>
+        <td>Liquid (Biprop)</td>
+        <td>High specific impulse, controllable thrust, better performance</td>
+        <td>Complex plumbing, self-igniting combinations extremely dangerous, heavy systems</td>
+        <td>✗ Not Recommended</td>
+      </tr>
+      <tr>
+        <td>Monopropellant</td>
+        <td>Liquid (Monoprop)</td>
+        <td>Simpler than biprop, single storage tank</td>
+        <td>Lower energy, unstable compounds, limited amateur options</td>
+        <td>✗ Not Recommended</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section" style="padding: 8rem 8vw;">
+  <div class="blockquote">
+    <p>"If I were asked to define the average successful amateur rocket group in America, I would say it consists of seven bright young men between the ages of 13 and 17, one sympathetic parent or teacher as adult adviser, and one engineer or chemist as technical adviser. This composition does not give the group everything it needs — but it represents the organizational nucleus which can obtain all the support it needs from other sources."</p>
+    <cite>— Capt. Bertrand R. Brinley, Rocket Manual for Amateurs, 1960</cite>
+  </div>
+</section>
+
+<!-- APPENDICES -->
+<section style="background: var(--dark); border-top: 1px solid var(--border);">
+  <div class="section-label">// Back Matter</div>
+  <div class="section-title">Appendices &<br>Reference Tables</div>
+  <div class="principles-grid" style="margin-top: 2rem;">
+    <div class="principle-item">
+      <div class="principle-name">Appendix A</div>
+      <div class="principle-text">Summary of State Laws Affecting Amateur Rocketry — jurisdiction by jurisdiction legal guidance.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-name">Appendix B</div>
+      <div class="principle-text">First-Aid Advice for Rocket Groups — burns, blast injuries, chemical exposure treatment protocols.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-name">Appendix C</div>
+      <div class="principle-text">Useful Tables — altitude by elevation angle, logarithm tables, velocity of free-falling bodies.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-name">Appendix D</div>
+      <div class="principle-text">Rocket Symbols — standard notation for thrust, specific impulse, mass ratio, and propulsion variables.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-name">Appendix E</div>
+      <div class="principle-text">Rocket Formulas — complete reference for propulsion, nozzle, and trajectory calculations.</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-name">Appendix F & G</div>
+      <div class="principle-text">Glossary of Missile Terminology + Bibliography of recommended reference texts for deeper study.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ROCKET<span>.</span>MANUAL</div>
+  <div class="footer-info">
+    Rocket Manual for Amateurs<br>
+    Capt. Bertrand R. Brinley · Ballantine Books<br>
+    First Printing — January 1960 · 385 Pages<br>
+    Foreword by Willy Ley · Illustrated by Barbara Remington
+  </div>
+</footer>
+
+</body>
+</html>
